@@ -1,16 +1,22 @@
 # Godot 4+ specific ignores
 .godot/
-.nomedia
+.godot/imported/
+.godot/global_script_class_cache.cfg
+.godot/editor/
+.godot/shader_cache/
 
-# Godot-specific ignores
+.nomedia
 .import/
 export.cfg
 export_credentials.cfg
-
-# Imported translations (automatically generated from CSV files)
 *.translation
 
-# Mono-specific ignores
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Any native libraries/build files generated if mono/C# is used later
 .mono/
 data_*/
+export_presets.cfg
 mono_crash.*.json

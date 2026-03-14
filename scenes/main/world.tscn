@@ -1,0 +1,58 @@
+[gd_scene load_steps=6 format=3 uid="uid://cx6uohmb4s8ab"]
+
+[ext_resource type="Script" path="res://scripts/player_movement.gd" id="1_44wvv"]
+[ext_resource type="Environment" path="res://default_env.tres" id="2_env"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+size = Vector2(20, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(20, 0.1, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_k7u4t"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dgh4f"]
+
+[node name="World" type="Node3D"]
+
+[node name="LevelGeometry" type="Node3D" parent="."]
+
+[node name="GridMap" type="GridMap" parent="LevelGeometry"]
+
+[node name="Floor" type="StaticBody3D" parent="LevelGeometry"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/Floor"]
+mesh = SubResource("PlaneMesh_floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/Floor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="Entities" type="Node3D" parent="."]
+
+[node name="Player" type="CharacterBody3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+script = ExtResource("1_44wvv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Entities/Player"]
+mesh = SubResource("BoxMesh_k7u4t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entities/Player"]
+shape = SubResource("BoxShape3D_dgh4f")
+
+[node name="Systems" type="Node3D" parent="."]
+
+[node name="CameraRig" type="Node3D" parent="Systems"]
+
+[node name="Camera3D" type="Camera3D" parent="Systems/CameraRig"]
+transform = Transform3D(0.707106, -0.353553, 0.612372, 0, 0.866025, 0.5, -0.707106, -0.353553, 0.612372, 10, 10, 10)
+current = true
+fov = 45.0
+near = 0.1
+far = 100.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Systems"]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 0, 5, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Systems"]
+environment = ExtResource("2_env")

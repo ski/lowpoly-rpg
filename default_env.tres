@@ -1,0 +1,9 @@
+[gd_resource type="Environment" load_steps=2 format=3 uid="uid://b5bq3f3n6d8m7"]
+
+[sub_resource type="Sky" id="Sky_1r5n"]
+
+[resource]
+background_mode = 1
+background_color = Color(0.14902, 0.443137, 0.619608, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.603922, 0.603922, 0.603922, 1)
